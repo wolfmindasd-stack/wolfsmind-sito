@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wolf's Mind A.S.D. | Benessere, Movimento e Comunità</title>
+  <meta name="description" content="A.S. Dilettantistica e Culturale Wolf's Mind APS - Corsi di Camminata Metabolica, attività all'aria aperta e benessere nel Canavese." />
+  <style>
+    :root {
+      --primary: #1f4d3a;      /* Verde bosco */
+      --primary-dark: #153628;
+      --accent: #d97706;       /* Ambra / Calore */
+      --accent-hover: #b45309;
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2d6a4f 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 5.5rem 1.5rem 4.5rem;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      opacity: 0.92;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.65rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Sezioni generiche */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Grid Card */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #eef2f0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #e6f2ec;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    /* Box Iscrizioni */
+    .enroll-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .enroll-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Contatti */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #14261f;
+      color: #d1d5db;
+      padding: 3rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .footer-inner strong {
+      color: #ffffff;
+    }
+
+    .footer-meta {
+      font-size: 0.82rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding: 4rem 1.25rem 3.5rem;
+      }
+      .enroll-box {
+        padding: 1.75rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intestazione -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Wolf's <span>Mind</span> A.S.D.</a>
+      <nav>
+        <a href="#corsi">Corsi</a>
+        <a href="#iscrizioni">Iscrizioni 2027</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sezione Principale -->
+  <section class="hero" style="max-width: 100%; padding-left: 1.5rem; padding-right: 1.5rem;">
+    <div class="hero-inner">
+      <div class="badge">Affiliata Libertas • Cod. TO773</div>
+      <h1>Energia, Movimento e Benessere all'Aria Aperta</h1>
+      <p>
+        Siamo un'associazione sportiva dilettantistica e culturale dedicata a chi vuole rimettersi in moto nella natura, con passione, ascolto e spirito di gruppo.
+      </p>
+      <div class="btn-group">
+        <a href="#iscrizioni" class="btn btn-accent">Iscriviti per il 2027</a>
+        <a href="#corsi" class="btn btn-outline">Scopri i Corsi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corsi e Attività -->
+  <section id="corsi">
+    <div class="section-title">
+      <h2>Le Nostre Attività</h2>
+      <p>Percorsi accessibili a tutti per migliorare postura, fiato, forza ed equilibrio mentale immersi nel verde.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Outdoor Fitness</span>
+        <h3>Camminata Metabolica</h3>
+        <p>
+          Una disciplina all'aria aperta che unisce camminata, esercizi posturali, movimenti dinamici e respirazione consapevole per riattivare il metabolismo e sciogliere le tensioni.
+        </p>
+        <p style="margin-bottom: 0; font-size: 0.88rem; color: var(--primary); font-weight: 600;">
+          📍 Orari e giorni: da aggiornare qui
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Benessere</span>
+        <h3>Mindfulness e Rilassamento</h3>
+        <p>
+          Brevi sessioni guidate di respirazione, ascolto corporeo e meditazione a fine lezione per consolidare i benefici dell'attività fisica e rigenerare la mente.
+        </p>
+        <p style="margin-bottom: 0; font-size: 0.88rem; color: var(--primary); font-weight: 600;">
+          📍 Incluso nelle sessioni stagionali
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Comunità</span>
+        <h3>Eventi e Lezioni di Prova</h3>
+        <p>
+          Organizziamo incontri tematici, uscite di gruppo e lezioni di prova gratuite per permettere a tutti di conoscere da vicino l'associazione e i nostri tecnici.
+        </p>
+        <p style="margin-bottom: 0; font-size: 0.88rem; color: var(--primary); font-weight: 600;">
+          📍 Aperto a nuovi soci tutto l'anno
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Iscrizioni 2027 -->
+  <section id="iscrizioni" style="padding-top: 1rem;">
+    <div class="section-title">
+      <h2>Iscrizioni Anno 2027</h2>
+      <p>Compila il modulo online in pochi minuti: i dati verranno inviati direttamente al nostro gestionale soci.</p>
+    </div>
+
+    <div class="enroll-box">
+      <div>
+        <h3 style="color: var(--primary); margin-bottom: 0.4rem;">Scegli il modulo di iscrizione</h3>
+        <p style="color: var(--muted); font-size: 0.96rem;">
+          Se ti alleni con un tecnico specifico, usa il pulsante dedicato così verrai abbinato automaticamente al suo gruppo.
+        </p>
+      </div>
+      <div class="enroll-actions">
+        <a href="https://wolfmind-v6.pages.dev/iscrizione-2027" target="_blank" rel="noopener" class="btn btn-primary">
+          Modulo Iscrizione Generale
+        </a>
+        <a href="https://wolfmind-v6.pages.dev/iscrizione-2027?tecnico=Mautino%20Anna" target="_blank" rel="noopener" class="btn btn-accent">
+          Iscriviti con Mautino Anna
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contatti -->
+  <section id="contatti" style="padding-top: 1rem;">
+    <div class="section-title">
+      <h2>Contatti</h2>
+      <p>Hai dubbi sui corsi, sugli orari o sul tesseramento? Scrivici pure.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <strong>📧 Email</strong>
+        <span>wolfmind.asd@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <strong>📱 Telefono / WhatsApp</strong>
+        <span>+39 345 830 1618</span>
+      </div>
+      <div class="contact-item">
+        <strong>📍 Zona di attività</strong>
+        <span>Canavese / Front (TO)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Legale ASD -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong>A.S. Dilettantistica e Culturale Wolf's Mind APS</strong></div>
+      <div class="footer-meta">
+        Sede legale: Via __________________, Front (TO) • C.F.: __________________ • Affiliata Libertas (Cod. TO773)
+      </div>
+      <div class="footer-meta">
+        © 2027 Wolf's Mind A.S.D. — Tutti i diritti riservati.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
