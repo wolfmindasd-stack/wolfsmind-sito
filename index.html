@@ -49,18 +49,28 @@
     .nav-container {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
       font-weight: 800;
       font-size: 1.25rem;
       color: var(--primary);
       text-decoration: none;
       letter-spacing: -0.3px;
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
     }
 
     .logo span {
@@ -208,6 +218,15 @@
       flex-direction: column;
     }
 
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1.15rem;
+      background-color: #e6f2ec;
+    }
+
     .card h3 {
       color: var(--primary);
       font-size: 1.3rem;
@@ -265,12 +284,38 @@
       padding: 1.5rem;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-2px);
     }
 
     .contact-item strong {
       display: block;
       color: var(--primary);
       margin-bottom: 0.35rem;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-link-wa {
+      color: #15803d;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-link-wa:hover {
+      text-decoration: underline;
     }
 
     /* Footer */
