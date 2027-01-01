@@ -314,10 +314,14 @@
 </head>
 <body>
 
-  <!-- Intestazione -->
+  <!-- Intestazione con spazio per il logo -->
   <header>
     <div class="nav-container">
-      <a href="#" class="logo">Wolf's <span>Mind</span> A.S.D.</a>
+      <a href="#" class="logo">
+        <!-- Metti il file logo.png nella stessa cartella di index.html -->
+        <img src="logo.png" alt="Logo Wolf's Mind A.S.D." onerror="this.style.display='none'" />
+        <div>Wolf's <span>Mind</span> A.S.D.</div>
+      </a>
       <nav>
         <a href="#corsi">Corsi</a>
         <a href="#iscrizioni">Iscrizioni 2027</a>
@@ -350,6 +354,8 @@
 
     <div class="grid">
       <div class="card">
+        <!-- Metti il file gruppo.jpg nella stessa cartella di index.html -->
+        <img src="gruppo.jpg" alt="Lezione di Camminata Metabolica all'aperto" class="card-img" onerror="this.style.display='none'" />
         <span class="tag">Outdoor Fitness</span>
         <h3>Camminata Metabolica</h3>
         <p>
@@ -419,11 +425,15 @@
     <div class="contact-grid">
       <div class="contact-item">
         <strong>📧 Email</strong>
-        <span>wolfmind.asd@gmail.com</span>
+        <a href="mailto:wolfmind.asd@gmail.com" class="contact-link">
+          wolfmind.asd@gmail.com
+        </a>
       </div>
       <div class="contact-item">
-        <strong>📱 Telefono / WhatsApp</strong>
-        <span>+39 345 830 1618</span>
+        <strong>💬 WhatsApp</strong>
+        <a href="https://wa.me/3458301618?text=Ciao!%20Vorrei%20informazioni%20sui%20corsi%20Wolf%27s%20Mind." target="_blank" rel="noopener" class="contact-link-wa">
+          Scrivici su WhatsApp
+        </a>
       </div>
       <div class="contact-item">
         <strong>📍 Zona di attività</strong>
